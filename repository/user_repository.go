@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"log"
 	"time"
 
 	"github.com/AnOkolie/secret-vault/models"
@@ -18,6 +19,7 @@ func CreateUser(pool *pgxpool.Pool, user *models.Users) (*models.Users, error){
 	//perform the insert query
 	err := pool.QueryRow(ctx,query,user.Id,user.Name,user.Password,user.Email,user.Created_at).Scan(&user.Id)
 	if err != nil {
+		log.Fatalf(err.Error())
 		return nil, err
 	}
 	return user, nil
